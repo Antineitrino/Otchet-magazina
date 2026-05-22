@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  scheduler:
+    build: .
+    container_name: shop_scheduler
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    restart: always
+    command: >
+      sh -c "pip install --no-cache-dir openpyxl python-multipart fastapi uvicorn && 
+             uvicorn main:app --host 0.0.0.0 --port 8000"
